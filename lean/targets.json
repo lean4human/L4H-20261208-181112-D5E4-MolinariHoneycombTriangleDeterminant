@@ -24,6 +24,30 @@
           "value": "该等式把 $(n+1)^2$ 阶行列式化为 $n+1$ 阶，并保留各行独立的边界权。各行采用相同的边界权时，原文第 3 节把约化行列式与对称 Pascal 矩阵联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The apex-only n = 0 is included. Zero weights, vanishing xₘ+yₘ and any ring characteristic are allowed. Unit entries refer to bulk edges only.",
+        "correspondence": {
+          "conclusion": "The two specified determinants are equal.",
+          "correspondence": "The row and site indices give a common row-and-column labeling of the block matrix, and simultaneous relabeling leaves its determinant unchanged. The diagonal, alternating upper and unsigned lower entries reproduce the printed reduced matrix. The manuscript and Lean agree on the weighting and quantifiers.",
+          "definitions": "The site type uses rows 0 through n and 2m+1 sites in row m. The diagonal blocks are Tₘ, the adjacent off-diagonal blocks are Rₘ and its transpose, and all remaining blocks are zero. The reduced Pascal matrix lists boundary rows n through 0.",
+          "hypotheses": "The size is a natural number and both sequences of row weights are arbitrary elements of a commutative ring. Only indices 0 through n contribute.",
+          "reviewer": "site-review-ycrzj6Qex6aSTJQ9bKSlVs_rvWOEqHqk_SuzPSnxQS0",
+          "scope": "The target covers the separately stated triangle conjecture in §3. The general trapezium determinant conjecture of §5 specializes to it at k = 0. The permanent–determinant equality in §6 concerns a different operation on the Hückel matrix.",
+          "source_statement": "Luca Guido Molinari, Graphene nanocones and Pascal matrices – some determinantal conjectures, arXiv:2206.14428v2, §3, Conjecture 1, printed and PDF page 5. Page 4 defines the blocks, page 2 specifies free row weights, and §8, page 14 describes the finite hand reductions."
+        },
+        "dependencies": "The statement uses Mathlib determinants and binomial coefficients. The later complete proof imports TrureTuring’s HoneycombTrapeziumHuckelDeterminant module at 9bab5c7c2519d9d1788252cc833805f4da5c33fa and specializes result at k = 0.",
+        "domains": "The Lean target uses Type-level commutative rings and includes the complex weights in the source setting. For fixed n both determinants are polynomials with integer coefficients in finite weight tuples. Vanishing over all complex tuples implies the formal polynomial is zero and therefore specializes over every commutative ring.",
+        "evidence": {
+          "audit_sha256": "4bde402a1ecb06253b223285fbbb5351fe52cb19c00bc3e2f0208e99117f50c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a496c38e6a86f952a379d0170855c1699acf8573ab64eaba1878fe03b16ddb48"
+        },
+        "nonvacuity": "Every finite tuple of independent weights extends to the two functions used by the Lean target. The dimensions are (n+1)² and n+1, with a single entry on each side at n = 0.",
+        "preparer": "site-publication-9f9ea2073cb9faa2df69273cf202b820ddf3e221",
+        "reviewer": "site-review-ycrzj6Qex6aSTJQ9bKSlVs_rvWOEqHqk_SuzPSnxQS0",
+        "source_sha256": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4",
+        "target_digest": "6c943a785eae5195919194c541e7741098c8eb9e73db13a0cc16b97881175773"
+      },
       "source": {
         "authors": [
           "Luca Guido Molinari"
@@ -34,7 +58,7 @@
         "revision": "9f9ea2073cb9faa2df69273cf202b820ddf3e221",
         "sha256": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c943a785eae5195919194c541e7741098c8eb9e73db13a0cc16b97881175773"
     }
   }
