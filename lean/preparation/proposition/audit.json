@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The apex-only case n = 0 and zero or cancelling weights are included.",
+      "clause": "size-and-weights",
+      "conclusion": "The determinant equality holds for every triangle size and assignment of its boundary weights.",
+      "definitions": "The dependent index Σ m : Fin (n + 1), Fin (2 * m.val + 1) lists the sites of each successive row.",
+      "dependencies": "Page 2 introduces independently weighted rows and page 4 gives the sum of the odd row lengths.",
+      "hypotheses": "Only function values at indices 0 through n are used. Bulk edge weights stay at one.",
+      "nonvacuity": "The source includes H₀ and H₂ examples. The natural index type supplies every nonnegative size.",
+      "quantifiers": "Every natural number n and both arbitrary weight functions are universally quantified over the same commutative ring.",
+      "scope_and_credit": "Molinari’s v1 and v2 both give the triangle conjecture with the vector-valued boundary parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 there is only one site, so the first case sets exactly one entry.",
+      "clause": "diagonal-blocks",
+      "conclusion": "The diagonal entries and both corners agree with Tₘ in the paper, with other entries given by the indicated adjacency rule.",
+      "definitions": "The apex has the sum of the two weights. Positive rows have the adjacent unit entries and the directed boundary corner weights.",
+      "dependencies": "The row lengths in the dependent site type give the bounds on i and j.",
+      "hypotheses": "The corner sites in a positive row are separated by 2m ≥ 2, so the adjacency case cannot mask a corner weight.",
+      "nonvacuity": "The T₁ and T₂ displays on page 4 check the orientations of x and y.",
+      "quantifiers": "Each diagonal block uses every pair of sites in the same row m.",
+      "scope_and_credit": "This is the author’s diagonal block display in §3, printed p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m=1 the only vertical link is (1,0) in the lower block. The apex alone has no vertical links.",
+      "clause": "vertical-blocks",
+      "conclusion": "The lower block is Rₘ. Swapping the arguments in the upper block gives its transpose, and other row pairs give zero.",
+      "definitions": "The lower-site index i equals j+1 and is odd, so the nonzero positions are exactly (2a+1,2a).",
+      "dependencies": "The block tridiagonal row comparisons occur in MolinariTriangle.huckel.",
+      "hypotheses": "The sizes 2m+1 and 2m−1 impose 0 ≤ a < m.",
+      "nonvacuity": "The explicit R₁, R₂ and R₃ illustrate these positions.",
+      "quantifiers": "The lower row m and its predecessor supply each adjacent row pair in the Hückel matrix.",
+      "scope_and_credit": "This is the author’s interrow block display in §3, printed p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the only reduced entry is x₀+y₀. At n = 1 the off-diagonal entries are −y₁ and x₁.",
+      "clause": "reduced-matrix",
+      "conclusion": "The entry formula reproduces the complete reduced matrix below Conjecture 1.",
+      "definitions": "The diagonal is a boundary-weight sum. The upper triangle has alternating signed binomials times y, and the lower triangle has unsigned binomials times x.",
+      "dependencies": "Nat.choose supplies the binomial coefficient and its value is cast to the same ring as the weights.",
+      "hypotheses": "Each subtraction uses indices in range and the exponent or binomial displacement is taken on its ordered branch.",
+      "nonvacuity": "The n = 3 display confirms the signs, descending weights and binomial coefficients in both halves.",
+      "quantifiers": "Both indices range from 0 to n in the reduced matrix and the source boundary rows run from n down to 0.",
+      "scope_and_credit": "Molinari gives the displayed matrix in §3, printed p. 5. The top-left principal submatrix is the Conjecture 2 matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both determinants equal x₀+y₀. Equalities in positive characteristic and with zero weights also follow from the polynomial formulation.",
+      "clause": "determinant-equality",
+      "conclusion": "The target is the affirmative equality stated in Conjecture 1.",
+      "definitions": "The first matrix uses all sites of the triangle. The second uses the descending boundary row indices.",
+      "dependencies": "The fixed TrureTuring theorem result gives this equality at k = 0. Both matrix identifications hold by definitional equality.",
+      "hypotheses": "The determinant uses a commutative ring, with arbitrary independent row weights and no nonvanishing assumption.",
+      "nonvacuity": "For fixed n both determinants are integer polynomials in the finitely many weights, so the arbitrary-complex identity and the universal commutative-ring identity are equivalent by polynomial vanishing over ℂ and specialization.",
+      "quantifiers": "The equality compares the two determinants at the same size n and weights x and y.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 1 in 2022. The later complete Lean proof is from TrureTuring’s solution of Conjecture 2 in PR #11584.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a496c38e6a86f952a379d0170855c1699acf8573ab64eaba1878fe03b16ddb48",
+  "repository": "lean4human/L4H-20261208-181112-D5E4-MolinariHoneycombTriangleDeterminant",
+  "reviewer_operation": "site-review-ycrzj6Qex6aSTJQ9bKSlVs_rvWOEqHqk_SuzPSnxQS0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean retain the independent weights, all triangle sizes, both orientations of the boundary edges and the row-incidence blocks of §3. The formula for M agrees with the full display below Conjecture 1. The page 4 schematic marked H₅ ends at T₄. The explicit size (n+1)², the H₂ example, and the order n+1 of the conjectured matrix fix the indexing as rows 0 through n. The two determinants are integer polynomials for each size, which justifies the commutative-ring formulation from the arbitrary complex weights. The author’s constant-weight Pascal factorization starts from the reduced matrix, and the paper’s finite reductions and structural properties leave the all-size independent-weight identity as the stated conjecture. The general trapezium theorem is credited to TrureTuring and its k = 0 case uses exactly the frozen matrices.",
+  "source_digest": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4",
+  "target_id": "proposition"
+}
