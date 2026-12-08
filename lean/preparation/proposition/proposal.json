@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$, take a honeycomb triangle with rows of $1,3,\\ldots,2n+1$",
+      "id": "size-and-weights",
+      "lean_fragment": "∀ (R : Type) [CommRing R] (n : ℕ) (x y : ℕ → R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The apex block is $T_0=[x_0+y_0]$. For $m>0$, the block $T_m$ has unit entries",
+      "id": "diagonal-blocks",
+      "lean_fragment": "if m = 0 then x 0 + y 0\n  else if i + 1 = j ∨ j + 1 = i then 1\n  else if i = 0 ∧ j = 2 * m then y m\n  else if i = 2 * m ∧ j = 0 then x m\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "row $m-1$ has unit entries at $(2a+1,2a)$ for $0\\le a<m$. The opposite block is",
+      "id": "vertical-blocks",
+      "lean_fragment": "if i % 2 = 1 ∧ i = j + 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_{n-i}+y_{n-i} & i=j,",
+      "id": "reduced-matrix",
+      "lean_fragment": "if i = j then x (n - i.val) + y (n - i.val)\n  else if i.val < j.val then\n    (-1 : R) ^ (j.val - i.val) * (Nat.choose (n - i.val) (j.val - i.val) : R) * y (n - i.val)\n  else (Nat.choose (n - j.val) (i.val - j.val) : R) * x (n - j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$M_n(x,y)$ have the same determinant.",
+      "id": "determinant-equality",
+      "lean_fragment": "(MolinariTriangle.huckel n x y).det = (MolinariTriangle.reducedPascal n x y).det",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f9ea2073cb9faa2df69273cf202b820ddf3e221",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the affirmative assertion of Conjecture 1 by defining the two matrices entry by entry and equating their determinants at every natural size.",
+      "credit": "Luca Guido Molinari posed the conjecture in arXiv:2206.14428v1 on 29 June 2022 and retained it in v2 on 21 August 2022. Section 8 reports hand reductions through n = 5. TrureTuring’s merged PR #11584 proves the full trapezium identity, whose k = 0 instance proves this triangle identity.",
+      "motivation": "Molinari’s identity would reduce a Hückel determinant of order (n+1)² to a binomial determinant of order n+1 while retaining the independently variable boundary weights. Section 3 relates the constant-weight instance to the symmetric Pascal matrix.",
+      "statement": "For every integer $n\\ge 0$, take a honeycomb triangle with rows of $1,3,\\ldots,2n+1$\nsites and independent boundary weights $x_0,\\ldots,x_n$ and $y_0,\\ldots,y_n$.\nProve that its Hückel matrix $H_n(x,y)$ and the following $(n+1)\\times(n+1)$ matrix\n$M_n(x,y)$ have the same determinant. The indices $i,j$ of $M_n$ run from $0$ to $n$\nand correspond to boundary rows $n-i,n-j$.\n\n$$\n(M_n)_{ij}=\n\\begin{cases}\nx_{n-i}+y_{n-i} & i=j,\\\\\n(-1)^{j-i}\\binom{n-i}{j-i}y_{n-i} & i<j,\\\\\n\\binom{n-j}{i-j}x_{n-j} & i>j.\n\\end{cases}\n$$",
+      "title": "Molinari’s Conjecture 1 on the Hückel determinant of a honeycomb triangle"
+    },
+    "zh": {
+      "contribution": "冻结目标逐项定义两侧矩阵，并对每个自然数尺寸断言行列式相等，形式化原文猜想 1。",
+      "credit": "Luca Guido Molinari 于 2022 年 6 月 29 日在 arXiv:2206.14428v1 提出猜想，8 月 21 日修订的 v2 保留同一猜想。第 8 节记载手工约化做到 n = 5。TrureTuring 已合并的 PR #11584 给出完整的梯形证明，取 k = 0 即得三角形等式。",
+      "motivation": "该等式把 (n+1)² 阶的 Hückel 行列式化为 n+1 阶的二项式行列式，并保留各行独立的边界权。原文第 3 节把常权情形与对称 Pascal 矩阵联系起来。",
+      "statement": "对任意整数 $n\\ge 0$，取各行分别有 $1,3,\\ldots,2n+1$ 个顶点的蜂窝三角形，\n各行的边界权 $x_0,\\ldots,x_n$ 与 $y_0,\\ldots,y_n$ 独立取值。证明其 Hückel 矩阵\n$H_n(x,y)$ 与下列 $(n+1)\\times(n+1)$ 矩阵 $M_n(x,y)$ 的行列式相等。\n$M_n$ 的指标 $i,j$ 从 $0$ 到 $n$，对应三角形边界的第 $n-i,n-j$ 行。\n\n$$\n(M_n)_{ij}=\n\\begin{cases}\nx_{n-i}+y_{n-i} & i=j,\\\\\n(-1)^{j-i}\\binom{n-i}{j-i}y_{n-i} & i<j,\\\\\n\\binom{n-j}{i-j}x_{n-j} & i>j.\n\\end{cases}\n$$",
+      "title": "Molinari 猜想 1：蜂窝三角形的 Hückel 行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181112-D5E4-MolinariHoneycombTriangleDeterminant",
+  "review_scope": {
+    "boundary_cases": "The apex-only n = 0 is included. Zero weights, vanishing xₘ+yₘ and any ring characteristic are allowed. Unit entries refer to bulk edges only.",
+    "correspondence": {
+      "conclusion": "The two specified determinants are equal.",
+      "correspondence": "The row and site indices give a common row-and-column labeling of the block matrix, and simultaneous relabeling leaves its determinant unchanged. The diagonal, alternating upper and unsigned lower entries reproduce the printed reduced matrix. The manuscript and Lean agree on the weighting and quantifiers.",
+      "definitions": "The site type uses rows 0 through n and 2m+1 sites in row m. The diagonal blocks are Tₘ, the adjacent off-diagonal blocks are Rₘ and its transpose, and all remaining blocks are zero. The reduced Pascal matrix lists boundary rows n through 0.",
+      "hypotheses": "The size is a natural number and both sequences of row weights are arbitrary elements of a commutative ring. Only indices 0 through n contribute.",
+      "reviewer": "site-review-ycrzj6Qex6aSTJQ9bKSlVs_rvWOEqHqk_SuzPSnxQS0",
+      "scope": "The target covers the separately stated triangle conjecture in §3. The general trapezium determinant conjecture of §5 specializes to it at k = 0. The permanent–determinant equality in §6 concerns a different operation on the Hückel matrix.",
+      "source_statement": "Luca Guido Molinari, Graphene nanocones and Pascal matrices – some determinantal conjectures, arXiv:2206.14428v2, §3, Conjecture 1, printed and PDF page 5. Page 4 defines the blocks, page 2 specifies free row weights, and §8, page 14 describes the finite hand reductions."
+    },
+    "dependencies": "The statement uses Mathlib determinants and binomial coefficients. The later complete proof imports TrureTuring’s HoneycombTrapeziumHuckelDeterminant module at 9bab5c7c2519d9d1788252cc833805f4da5c33fa and specializes result at k = 0.",
+    "domains": "The Lean target uses Type-level commutative rings and includes the complex weights in the source setting. For fixed n both determinants are polynomials with integer coefficients in finite weight tuples. Vanishing over all complex tuples implies the formal polynomial is zero and therefore specializes over every commutative ring.",
+    "nonvacuity": "Every finite tuple of independent weights extends to the two functions used by the Lean target. The dimensions are (n+1)² and n+1, with a single entry on each side at n = 0.",
+    "preparer": "site-publication-9f9ea2073cb9faa2df69273cf202b820ddf3e221",
+    "reviewer": "site-review-ycrzj6Qex6aSTJQ9bKSlVs_rvWOEqHqk_SuzPSnxQS0",
+    "source_sha256": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4",
+    "target_digest": "6c943a785eae5195919194c541e7741098c8eb9e73db13a0cc16b97881175773"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luca Guido Molinari"
+    ],
+    "locator": "§3, Conjecture 1, printed p. 5. The blocks of the Hückel matrix are on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Molinari posed Conjecture 1 and reports deriving the binomial pattern by hand through n = 5 in §8. TrureTuring proved the trapezium determinant identity of Conjecture 2 in PR #11584. Its fixed Lean theorem HoneycombTrapeziumHuckelDeterminant.result gives Conjecture 1 at k = 0.",
+    "revision": "9f9ea2073cb9faa2df69273cf202b820ddf3e221",
+    "sha256": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4"
+  },
+  "source_digest": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4",
+  "sources": {
+    "README.md": {
+      "sha256": "1cae004e14dacf2f0ac7cd69bce61188412bc215f27350272cabe77a78698da4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- Site `j` in row `m`, with rows ordered from the apex down. -/\nabbrev MolinariTriangle.Site (n : ℕ) := Σ m : Fin (n + 1), Fin (2 * m.val + 1)\n\n/-- The diagonal block `T_m` of the Hückel matrix. -/\ndef MolinariTriangle.rowEntry {R : Type} [CommRing R] (x y : ℕ → R) (m i j : ℕ) : R :=\n  if m = 0 then x 0 + y 0\n  else if i + 1 = j ∨ j + 1 = i then 1\n  else if i = 0 ∧ j = 2 * m then y m\n  else if i = 2 * m ∧ j = 0 then x m\n  else 0\n\n/-- The block `R_m` from row `m - 1` to row `m`, with the lower site indexed first. -/\ndef MolinariTriangle.verticalEntry {R : Type} [CommRing R] (i j : ℕ) : R :=\n  if i % 2 = 1 ∧ i = j + 1 then 1 else 0\n\n/-- The Hückel matrix `H_n(x,y)` of the triangle with rows `0` through `n`. -/\ndef MolinariTriangle.huckel {R : Type} [CommRing R] (n : ℕ) (x y : ℕ → R) :\n    Matrix (MolinariTriangle.Site n) (MolinariTriangle.Site n) R := fun a b =>\n  if a.1 = b.1 then MolinariTriangle.rowEntry x y a.1.val a.2.val b.2.val\n  else if a.1.val = b.1.val + 1 then MolinariTriangle.verticalEntry a.2.val b.2.val\n  else if b.1.val = a.1.val + 1 then MolinariTriangle.verticalEntry b.2.val a.2.val\n  else 0\n\n/-- The matrix displayed in Conjecture 1, with boundary rows in descending order. -/\ndef MolinariTriangle.reducedPascal {R : Type} [CommRing R] (n : ℕ) (x y : ℕ → R) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) R := fun i j =>\n  if i = j then x (n - i.val) + y (n - i.val)\n  else if i.val < j.val then\n    (-1 : R) ^ (j.val - i.val) * (Nat.choose (n - i.val) (j.val - i.val) : R) * y (n - i.val)\n  else (Nat.choose (n - j.val) (i.val - j.val) : R) * x (n - j.val)\n\n/-- Molinari's Conjecture 1 for independently weighted rows. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] (n : ℕ) (x y : ℕ → R),\n    (MolinariTriangle.huckel n x y).det = (MolinariTriangle.reducedPascal n x y).det\n",
+    "state": "preparing",
+    "target_digest": "6c943a785eae5195919194c541e7741098c8eb9e73db13a0cc16b97881175773"
+  },
+  "target_id": "proposition"
+}
